@@ -14,13 +14,13 @@ layout: default
       <h2 class="headline" style="view-transition-name: t-{{ latest.slug }}"><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h2>
       {% if latest.subtitle %}<p class="deck">{{ latest.subtitle }}</p>{% endif %}
       {% if latest.image %}
-      <figure class="lead-fig">
+      <figure class="lead-fig{% if latest.image_color %} color{% endif %}">
         <img src="{{ latest.image | relative_url }}" alt="{{ latest.caption }}">
         {% if latest.caption %}<figcaption>{{ latest.caption }}</figcaption>{% endif %}
       </figure>
       {% endif %}
       <div class="columns">
-        {{ latest.content | strip_html | truncatewords: 220 }}
+        {% include plain.html html=latest.content words=220 %}
         <a class="cont" href="{{ latest.url | relative_url }}">Continued in full &rarr;</a>
       </div>
     </article>
@@ -36,10 +36,11 @@ layout: default
       {% if second %}
       <article class="story">
         <span class="kicker">Also in this issue</span>
+        {% if second.image %}<a class="thumb{% if second.image_color %} color{% endif %}" href="{{ second.url | relative_url }}"><img src="{{ second.image | relative_url }}" alt="" loading="lazy"></a>{% endif %}
         <h3 style="view-transition-name: t-{{ second.slug }}"><a href="{{ second.url | relative_url }}">{{ second.title }}</a></h3>
         {% if second.subtitle %}<p class="sub">{{ second.subtitle }}</p>{% endif %}
         <time datetime="{{ second.date | date_to_xmlschema }}">{{ second.date | date: "%-d %b %Y" }}</time>{% if second.unfinished %} <span class="wip">· unfinished</span>{% endif %}
-        <p>{{ second.content | strip_html | truncatewords: 70 }}</p>
+        <p>{% include plain.html html=second.content words=70 %}</p>
       </article>
       {% endif %}
       <a class="advert" href="{{ '/about/' | relative_url }}">
@@ -59,9 +60,10 @@ layout: default
     {% assign s = forloop.index0 | modulo: 6 %}
     {% case s %}{% when 0 %}{% assign w = 60 %}{% when 3 %}{% assign w = 45 %}{% when 4 %}{% assign w = 50 %}{% else %}{% assign w = 26 %}{% endcase %}
     <article class="n s{{ s }}">
+      {% if post.image %}<a class="thumb{% if post.image_color %} color{% endif %}" href="{{ post.url | relative_url }}"><img src="{{ post.image | relative_url }}" alt="" loading="lazy"></a>{% endif %}
       <h4 style="view-transition-name: t-{{ post.slug }}"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h4>
       <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>{% if post.unfinished %} <span class="wip">· unfinished</span>{% endif %}
-      <p>{{ post.content | strip_html | truncatewords: w }}</p>
+      <p>{% include plain.html html=post.content words=w %}</p>
     </article>
     {% endfor %}
   </section>

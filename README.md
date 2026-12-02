@@ -86,16 +86,31 @@ To start a new draft: `tools/new-post.sh "Some Title" --draft`
 
 ---
 
-## 4. Add an image
+## 4. Images and GIFs (moving pictures)
 
-1. Open https://github.com/isaacgraper/isaacgraper.github.io/tree/main/assets/img, click **Add file → Upload files**, drop the image, commit.
-2. Add to the post's top section:
-   ```yaml
-   image: /assets/img/your-file.jpg
-   caption: "Master (aka Pookie)"
-   ```
+Upload the file to `assets/img/`: open https://github.com/isaacgraper/isaacgraper.github.io/tree/main/assets/img, click **Add file → Upload files**, drop it, commit. `.jpg`, `.png` and `.gif` all work; GIFs keep moving, like a wizard newspaper.
 
-Images are shown in grayscale to match the paper.
+Every picture is printed in old-newspaper tone (sepia, grey). Ask for colour where you want it.
+
+**Main picture of a post.** Goes at the top of the article and on the front page:
+
+```yaml
+image: /assets/img/yellow-bird.gif
+caption: "The yellow bird, caught mid-song."
+image_color: true      # optional: keep the original colours
+```
+
+**Pictures inside the text.** Put this on its own line, between paragraphs:
+
+```liquid
+{% raw %}{% include photo.html src="/assets/img/door.gif" caption="Fig. 2 — the tiniest door." %}{% endraw %}
+```
+
+Options you can add inside the tag:
+- `side=true` puts it on the right with the text flowing around it
+- `color=true` keeps the original colours
+
+Keep GIFs small (under ~5 MB, ~800px wide) so pages load fast.
 
 ---
 

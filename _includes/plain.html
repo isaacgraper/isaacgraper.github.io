@@ -1,0 +1,1 @@
+{% assign _parts = include.html | split: '<figure' %}{% capture _out %}{% for _p in _parts %}{% if forloop.first %}{{ _p }}{% else %}{{ _p | split: '</figure>' | last }}{% endif %} {% endfor %}{% endcapture %}{{ _out | strip_html | truncatewords: include.words }}

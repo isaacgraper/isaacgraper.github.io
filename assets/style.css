@@ -160,3 +160,18 @@ body.paper{background:#d9d2c3;padding:2rem 1rem;font-family:"Old Standard TT",Ge
 .back{display:inline-block;margin-top:3rem;font-style:italic;text-decoration:none;color:#7a7266}
 .art{--rise:10px;animation:rise 500ms var(--ease-out) both}
 @media (hover:hover) and (pointer:fine){.back:hover{color:#1c1a17}}
+
+/* ---------- Photographs & moving pictures (GIFs) ---------- */
+:root{--photo-tone:grayscale(1) sepia(.35) contrast(1.15) brightness(.97)}
+.lead-fig img,.art-fig img,.photo img,.thumb img{filter:var(--photo-tone)}
+.color img,.color.thumb img{filter:none}
+.lead-fig,.art-fig,.photo{position:relative;background:#e8e1d0;border:1px solid #1c1a17;padding:.45rem .45rem .5rem;box-shadow:inset 0 0 0 4px #f2ede1}
+.photo{margin:2rem 0}
+.photo img,.art-fig img,.lead-fig img{display:block;width:100%;height:auto}
+.photo figcaption,.art-fig figcaption,.lead-fig figcaption{font:italic .85rem/1.35 "Old Standard TT",serif;text-align:center;color:#3d3830;margin-top:.45rem}
+.photo.side{float:right;width:46%;margin:.3rem 0 1rem 1.4rem}
+.thumb{display:block;margin:.5rem 0 .4rem;border:1px solid #1c1a17;padding:3px;background:#e8e1d0;text-decoration:none}
+.thumb img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.n.s2 .thumb,.n.s5 .thumb{aspect-ratio:auto}
+@media (max-width:640px){.photo.side{float:none;width:auto;margin:1.5rem 0}}
+.art-body::after{content:"";display:block;clear:both}
