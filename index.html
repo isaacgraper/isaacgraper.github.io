@@ -1,7 +1,8 @@
 ---
 layout: default
 ---
-{% assign latest = site.posts.first %}
+{% assign latest = site.posts[0] %}
+{% assign second = site.posts[1] %}
 <div class="sheet">
   <header class="masthead">
     <a class="ear" href="{{ '/about/' | relative_url }}">About<br>the Editor</a>
@@ -15,26 +16,54 @@ layout: default
   </div>
   <p class="intro">{{ site.intro }}</p>
 
-  {% if latest %}
-  <article class="lead">
-    <h2 class="headline" style="view-transition-name: t-{{ latest.slug }}"><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h2>
-    {% if latest.subtitle %}<p class="deck">{{ latest.subtitle }}</p>{% endif %}
-    <div class="columns">
-      {{ latest.content | strip_html | truncatewords: 260 }}
-      <a class="cont" href="{{ latest.url | relative_url }}">Continued in full &rarr;</a>
-    </div>
-  </article>
-  {% endif %}
+  <div class="front">
+    {% if latest %}
+    <article class="lead">
+      <h2 class="headline" style="view-transition-name: t-{{ latest.slug }}"><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h2>
+      {% if latest.subtitle %}<p class="deck">{{ latest.subtitle }}</p>{% endif %}
+      {% if latest.image %}
+      <figure class="lead-fig">
+        <img src="{{ latest.image | relative_url }}" alt="{{ latest.caption }}">
+        {% if latest.caption %}<figcaption>{{ latest.caption }}</figcaption>{% endif %}
+      </figure>
+      {% endif %}
+      <div class="columns">
+        {{ latest.content | strip_html | truncatewords: 220 }}
+        <a class="cont" href="{{ latest.url | relative_url }}">Continued in full &rarr;</a>
+      </div>
+    </article>
+    {% endif %}
 
-  {% assign rest = site.posts | slice: 1, 999 %}
+    <aside class="rail">
+      {% if second %}
+      <article class="story">
+        <span class="kicker">Also in this issue</span>
+        <h3 style="view-transition-name: t-{{ second.slug }}"><a href="{{ second.url | relative_url }}">{{ second.title }}</a></h3>
+        {% if second.subtitle %}<p class="sub">{{ second.subtitle }}</p>{% endif %}
+        <time datetime="{{ second.date | date_to_xmlschema }}">{{ second.date | date: "%-d %b %Y" }}</time>
+        <p>{{ second.content | strip_html | truncatewords: 70 }}</p>
+      </article>
+      {% endif %}
+      <a class="advert" href="{{ '/about/' | relative_url }}">
+        <small>Wanted</small>
+        <strong>Readers of Nonsense</strong>
+        <span>Fiction, philosophy &amp; literature. No experience required.</span>
+        <small>Inquire with the Editor</small>
+      </a>
+    </aside>
+  </div>
+
+  {% assign rest = site.posts | slice: 2, 999 %}
   {% if rest.size > 0 %}
   <h3 class="band">Other News</h3>
   <section class="others">
     {% for post in rest %}
-    <article>
+    {% assign s = forloop.index0 | modulo: 6 %}
+    {% case s %}{% when 0 %}{% assign w = 60 %}{% when 3 %}{% assign w = 45 %}{% when 4 %}{% assign w = 50 %}{% else %}{% assign w = 26 %}{% endcase %}
+    <article class="n s{{ s }}">
       <h4 style="view-transition-name: t-{{ post.slug }}"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h4>
       <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>
-      <p>{{ post.content | strip_html | truncatewords: 40 }}</p>
+      <p>{{ post.content | strip_html | truncatewords: w }}</p>
     </article>
     {% endfor %}
   </section>
