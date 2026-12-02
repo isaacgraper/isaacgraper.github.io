@@ -14,3 +14,4 @@ tags: []
 
 MD
 echo "$f"
+# Categories in use: Fiction, Philosophy, Literature, Essays, Meta

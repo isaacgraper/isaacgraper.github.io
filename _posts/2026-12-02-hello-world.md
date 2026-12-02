@@ -5,8 +5,4 @@ categories: [Meta]
 tags: [intro]
 ---
 
-First post. Notes on firmware, HIL benches and test automation will land here.
-
-```c
-int main(void) { for (;;) { } }
-```
+First post. Fiction, philosophy, literature, and whatever else refuses to stay quiet.
