@@ -79,9 +79,9 @@ The date stays the same, so the post keeps its place. To bring it back to the to
 
 ## 3. Publish a draft
 
-Drafts are in `_drafts/`. They have no date in the name and don't appear on the site. Lines starting with `*Draft by Claude*` are notes, remove them when you rewrite.
+Drafts are in `_drafts/`. They have no date in the name and don't appear on the site.
 
-1. Open the draft and rewrite it in your own words.
+1. Open the draft and finish it.
 2. Move it to `_posts/` with today's date in front:
    - **Browser:** open the draft, click the ✏️ pencil, click at the very start of the file name box and press Backspace until `_drafts/` disappears, then type `_posts/2026-12-03-` before the name (the `/` creates the folder step). Commit.
    - **Computer:** `git mv _drafts/the-modern-man.md _posts/2026-12-03-the-modern-man.md`

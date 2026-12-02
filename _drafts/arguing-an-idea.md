@@ -1,7 +1,6 @@
 ---
 unfinished: true
 title: "Arguing an Idea"
-subtitle: "Follow the path of failure."
 ---
 
 Once an idea is conceived, weigh its impact by following the path of failure: "If this project fails, what can happen?"

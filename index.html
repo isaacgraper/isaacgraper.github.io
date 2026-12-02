@@ -26,6 +26,12 @@ layout: default
     </article>
     {% endif %}
 
+    {% unless latest %}
+    <article class="lead">
+      <h2 class="headline">Presses Warming Up</h2>
+      <p class="deck">The first stories are still being written.</p>
+    </article>
+    {% endunless %}
     <aside class="rail">
       {% if second %}
       <article class="story">
