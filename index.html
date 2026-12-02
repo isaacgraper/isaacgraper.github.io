@@ -1,8 +1,42 @@
 ---
 layout: default
 ---
-<ul class="posts">
-{% for post in site.posts %}
-  <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time> <a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
-{% endfor %}
-</ul>
+{% assign latest = site.posts.first %}
+<div class="sheet">
+  <header class="masthead">
+    <a class="ear" href="{{ '/about/' | relative_url }}">About<br>the Editor</a>
+    <h1 class="nameplate"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
+    <a class="ear" href="{{ '/feed.xml' | relative_url }}">Full<br>Reports</a>
+  </header>
+  <div class="dateline">
+    <span>No. {{ site.posts.size }}</span>
+    <span>{{ site.time | date: "%A" | upcase }} &nbsp; {{ site.time | date: "%-d %B %Y" | upcase }}</span>
+    <span>Est. 2026</span>
+  </div>
+  <p class="intro">{{ site.intro }}</p>
+
+  {% if latest %}
+  <article class="lead">
+    <h2 class="headline"><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h2>
+    {% if latest.subtitle %}<p class="deck">{{ latest.subtitle }}</p>{% endif %}
+    <div class="columns">
+      {{ latest.content | strip_html | truncatewords: 260 }}
+      <a class="cont" href="{{ latest.url | relative_url }}">Continued in full &rarr;</a>
+    </div>
+  </article>
+  {% endif %}
+
+  {% assign rest = site.posts | slice: 1, 999 %}
+  {% if rest.size > 0 %}
+  <h3 class="band">Other News</h3>
+  <section class="others">
+    {% for post in rest %}
+    <article>
+      <h4><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h4>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>
+      <p>{{ post.content | strip_html | truncatewords: 40 }}</p>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+</div>

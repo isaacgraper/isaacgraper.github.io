@@ -1,8 +1,26 @@
 ---
 layout: default
 ---
-<article>
-  <h1>{{ page.title }}</h1>
-  <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
-  {{ content }}
+{% for p in site.posts %}{% if p.url == page.url %}{% assign issue = site.posts.size | minus: forloop.index0 %}{% endif %}{% endfor %}
+<article class="zine">
+  <header class="zine-top">
+    <a class="zine-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <span class="issue">Issue.{{ issue }}</span>
+  </header>
+  <p class="zine-tag">{{ page.subtitle | default: site.tagline }}</p>
+  <div class="zine-body{% if page.image %} has-fig{% endif %}">
+    {% if page.image %}
+    <figure>
+      <span>[fig.{{ issue }}.1]</span>
+      <img src="{{ page.image | relative_url }}" alt="{{ page.caption }}">
+      <figcaption>{{ page.caption }}</figcaption>
+    </figure>
+    {% endif %}
+    <div class="zine-text">
+      <h1>{{ page.title }}</h1>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
+      {{ content }}
+    </div>
+  </div>
+  <footer class="zine-foot"><a href="{{ '/' | relative_url }}">&larr; back to the front page</a></footer>
 </article>

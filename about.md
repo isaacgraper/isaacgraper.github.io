@@ -1,10 +1,9 @@
 ---
-layout: default
-title: About
+layout: post
+title: About the Editor
+subtitle: Nobody asked, but here it is.
 permalink: /about/
 ---
-
-# About
 
 I write about whatever won't leave me alone: nonsense fiction, philosophy, literature.
 

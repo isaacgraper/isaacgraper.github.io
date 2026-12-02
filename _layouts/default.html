@@ -5,15 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% seo %}
 {% feed_meta %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:wght@700;900&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=VT323&family=Silkscreen&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 </head>
-<body>
-<header>
-  <a href="{{ '/' | relative_url }}">{{ site.title }}</a>
-  <nav><a href="{{ '/about/' | relative_url }}">about</a> · <a href="{{ '/feed.xml' | relative_url }}">rss</a></nav>
-</header>
-<main>
+<body class="{% if page.layout == 'post' %}dots{% else %}paper{% endif %}">
 {{ content }}
-</main>
 </body>
 </html>
