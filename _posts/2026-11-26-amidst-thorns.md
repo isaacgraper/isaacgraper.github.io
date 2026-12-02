@@ -1,8 +1,9 @@
 ---
+unfinished: true
 title: "Amidst Thorns"
 subtitle: "To depart or to stay?"
 ---
 
-Throught flesh and thorns that hits the skin and tores apart what remains, all above reflects in what will happen next.
+Through flesh and thorns that hit the skin and tear apart what remains, all above reflects in what will happen next.
 
-To depart or to stay? Be alive or to die? Every decision has already it's greatness living inside of the chooser.
+To depart or to stay? To be alive or to die? Every decision already has its greatness living inside the chooser.

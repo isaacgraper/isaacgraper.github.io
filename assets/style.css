@@ -72,7 +72,7 @@ figure img{display:block;margin:.8rem auto;filter:grayscale(1) contrast(1.2)}
 figcaption{font-size:1.2rem}
 .zine-text{max-width:46rem}
 .zine-text h1{margin:0;font:400 clamp(1.8rem,5vw,3.4rem)/1.05 "Silkscreen",monospace;text-transform:uppercase;letter-spacing:.06em}
-.zine-text time{display:block;margin:.3rem 0 1.4rem}
+.zine-text time{display:inline-block;margin:.3rem 0 1.4rem}
 .zine-text p{margin:0 0 1rem}
 .zine-text blockquote{margin:1rem 0;padding-left:1rem;border-left:4px solid #000}
 .zine-text pre,.zine-text code{font-family:"VT323",monospace}
@@ -165,3 +165,6 @@ figure img{animation:print 900ms var(--ease-in-out) 250ms both}
 .advert:active{transform:rotate(-1.2deg) scale(.97)}
 @media (hover:hover) and (pointer:fine){.advert:hover{transform:rotate(0deg)}}
 .headline a,.n h4 a,.story h3 a{-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.wip{font-size:.8rem;font-style:italic;text-transform:uppercase;letter-spacing:.08em}
+.dots .wip{display:inline-block;margin-left:.4rem;padding:0 .35rem;background:#000;color:#fff;font-style:normal;font-size:1.1rem}
+.stamp{display:inline-block;margin:.2rem 0 .5rem;padding:.15rem .6rem;border:3px solid #8b1a1a;color:#8b1a1a;font:900 .85rem/1.2 "Playfair Display",serif;text-transform:uppercase;letter-spacing:.2em;transform:rotate(-3deg);opacity:.85}

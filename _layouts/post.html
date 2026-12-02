@@ -18,7 +18,7 @@ layout: default
     {% endif %}
     <div class="zine-text">
       <h1{% if page.slug %} style="view-transition-name: t-{{ page.slug }}"{% endif %}>{{ page.title }}</h1>
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>{% if page.unfinished %} <span class="wip">[unfinished]</span>{% endif %}
       {{ content }}
     </div>
   </div>

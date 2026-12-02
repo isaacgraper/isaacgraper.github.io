@@ -1,4 +1,5 @@
 ---
+unfinished: true
 title: "Arguing an Idea"
 subtitle: "Follow the path of failure."
 ---
