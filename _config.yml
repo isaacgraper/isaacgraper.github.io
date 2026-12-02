@@ -12,7 +12,7 @@ plugins:
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-sitemap
-exclude: [tools, README.md]
+exclude: [tools, README.md, .claude]
 future: true
 defaults:
   - scope: {path: "", type: posts}

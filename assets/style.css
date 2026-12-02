@@ -13,12 +13,10 @@ body.paper{background:#d9d2c3;padding:2rem 1rem;font-family:"Old Standard TT",Ge
 .nameplate{flex:1;margin:0;text-align:center;font:400 clamp(2.4rem,8vw,5.5rem)/1 "UnifrakturMaguntia",serif}
 .nameplate a{text-decoration:none}
 .ear{border:2px solid #1c1a17;padding:.4rem .7rem;font:900 clamp(.7rem,1.6vw,1.15rem)/1.05 "Playfair Display",serif;text-transform:uppercase;text-align:center;text-decoration:none;white-space:nowrap}
-.ear:hover{background:#1c1a17;color:#f2ede1}
 .dateline{display:flex;justify-content:space-between;border-top:3px double #1c1a17;border-bottom:1px solid #1c1a17;margin-top:1rem;padding:.35rem 0;font-weight:700;font-size:.95rem}
 .intro{text-align:center;font-style:italic;margin:.8rem 0 .4rem;font-size:1.05rem;border-bottom:1px solid #1c1a17;padding-bottom:.8rem}
 .headline{margin:.6rem 0 .2rem;text-align:center;font:900 clamp(2.4rem,9vw,6.2rem)/.95 "Playfair Display",serif;text-transform:uppercase;letter-spacing:-.01em}
 .headline a{text-decoration:none}
-.headline a:hover{text-decoration:underline;text-decoration-thickness:4px}
 .deck{text-align:center;font:700 1.5rem/1.2 "Playfair Display",serif;margin:.4rem 0 1rem}
 .columns{columns:3 15rem;column-gap:1.6rem;column-rule:1px solid #9b9384;text-align:justify;hyphens:auto;font-size:1rem;line-height:1.5;border-top:1px solid #1c1a17;padding-top:1rem;margin-top:1rem}
 .columns::first-letter{float:left;font:900 3.6rem/.8 "Playfair Display",serif;margin:.3rem .4rem 0 0}
@@ -52,7 +50,6 @@ figcaption{font-size:1.2rem}
 .zine-text pre,.zine-text code{font-family:"VT323",monospace}
 .zine-foot{border-top:2px solid #000;padding:.5rem 1.5rem}
 .zine-foot a{text-decoration:none}
-.zine-foot a:hover{background:#000;color:#fff}
 
 @media (max-width:640px){
   .sheet{padding:1rem}
@@ -63,3 +60,65 @@ figcaption{font-size:1.2rem}
   .zine-body.has-fig{grid-template-columns:1fr}
   .issue{padding:1rem .35rem;font-size:1rem}
 }
+
+/* =========================================================
+   Motion & polish (Emil Kowalski design-engineering rules)
+   ========================================================= */
+:root{
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+}
+.headline,.deck,.zine-text h1,.others h4{text-wrap:balance}
+.columns,.zine-text p{text-wrap:pretty}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* Press feedback on everything pressable */
+.ear,.cont,.zine-foot a,.zine-name,.issue,.others h4 a,.headline a{display:inline-block;transition:transform 160ms var(--ease-out),background-color 200ms ease,color 200ms ease}
+.ear:active,.cont:active,.zine-foot a:active,.zine-name:active,.others h4 a:active,.headline a:active{transform:scale(.97)}
+
+/* Underlines that draw in, hover only on real pointers */
+.headline a,.others h4 a,.cont{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size 240ms var(--ease-out),transform 160ms var(--ease-out)}
+.headline a{background-size:0 5px}
+@media (hover:hover) and (pointer:fine){
+  .others h4 a:hover,.cont:hover{background-size:100% 2px}
+  .headline a:hover{background-size:100% 5px}
+  .ear:hover{background:#1c1a17;color:#f2ede1}
+  .zine-foot a:hover{background:#000;color:#fff}
+}
+
+/* Front page: one-time entrance, read as a single wave.
+   Lead = headline (travels most), support = deck/columns, decoration = rules (fade only). */
+@keyframes rise{from{opacity:0;transform:translateY(var(--rise,12px))}}
+@keyframes fade{from{opacity:0}}
+.masthead{animation:fade 500ms var(--ease-out) both}
+.dateline,.intro{animation:fade 500ms var(--ease-out) 80ms both}
+.headline{--rise:22px;animation:rise 600ms var(--ease-out) 140ms both}
+.deck{--rise:12px;animation:rise 550ms var(--ease-out) 240ms both}
+.columns{--rise:8px;animation:rise 550ms var(--ease-out) 310ms both}
+.band,.others{animation:fade 500ms var(--ease-out) 380ms both}
+
+/* Post page: paper slides up once; the figure prints in top-to-bottom */
+.zine{animation:rise 550ms var(--ease-out) both;--rise:16px}
+.issue{animation:stamp 450ms var(--ease-out) 200ms both}
+@keyframes stamp{from{opacity:0;transform:scale(.9) rotate(-8deg)}}
+figure img{animation:print 900ms var(--ease-in-out) 250ms both}
+@keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+
+/* Page-to-page: the headline you clicked becomes the post title */
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:420ms;animation-timing-function:var(--ease-in-out)}
+::view-transition-old(root){animation:280ms var(--ease-out) both vt-out}
+::view-transition-new(root){animation:280ms var(--ease-out) 60ms both vt-in}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0}}
+
+/* Reduced motion: keep the fades, drop the movement */
+@media (prefers-reduced-motion:reduce){
+  *,::before,::after{--rise:0px}
+  .issue{animation:fade 200ms ease both}
+  figure img{animation:fade 200ms ease both}
+  .masthead,.dateline,.intro,.headline,.deck,.columns,.band,.others,.zine{animation-duration:200ms;animation-delay:0ms}
+  ::view-transition-group(*){animation-duration:0s}
+  .ear:active,.cont:active,.zine-foot a:active,.zine-name:active,.others h4 a:active,.headline a:active{transform:none}
+}
+.cont{display:table;margin-top:.6rem}

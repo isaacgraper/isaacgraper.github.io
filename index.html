@@ -17,7 +17,7 @@ layout: default
 
   {% if latest %}
   <article class="lead">
-    <h2 class="headline"><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h2>
+    <h2 class="headline" style="view-transition-name: t-{{ latest.slug }}"><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h2>
     {% if latest.subtitle %}<p class="deck">{{ latest.subtitle }}</p>{% endif %}
     <div class="columns">
       {{ latest.content | strip_html | truncatewords: 260 }}
@@ -32,7 +32,7 @@ layout: default
   <section class="others">
     {% for post in rest %}
     <article>
-      <h4><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h4>
+      <h4 style="view-transition-name: t-{{ post.slug }}"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h4>
       <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>
       <p>{{ post.content | strip_html | truncatewords: 40 }}</p>
     </article>
