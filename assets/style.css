@@ -130,7 +130,7 @@ body.paper{background:#d9d2c3;padding:2rem 1rem;font-family:"Old Standard TT",Ge
 @media (prefers-reduced-motion:reduce){
   *,::before,::after{--rise:0px}
   .art-fig img{animation:fade 200ms ease both}
-  .masthead,.dateline,.intro,.headline,.deck,.columns,.rail,.band,.others,.art,.more{animation-duration:200ms;animation-delay:0ms}
+  .masthead,.dateline,.intro,.headline,.deck,.columns,.rail,.band,.others,.art{animation-duration:200ms;animation-delay:0ms}
   ::view-transition-group(*){animation-duration:0s}
   .ear:active,.cont:active,.zine-foot a:active,.zine-name:active,.n h4 a:active,.story h3 a:active,.headline a:active{transform:none}
 }
@@ -141,30 +141,23 @@ body.paper{background:#d9d2c3;padding:2rem 1rem;font-family:"Old Standard TT",Ge
 .wip{font-size:.8rem;font-style:italic;text-transform:uppercase;letter-spacing:.08em}
 .dots .wip{display:inline-block;margin-left:.4rem;padding:0 .35rem;background:#000;color:#fff;font-style:normal;font-size:1.1rem}
 .stamp{display:inline-block;margin:.2rem 0 .5rem;padding:.15rem .6rem;border:3px solid #8b1a1a;color:#8b1a1a;font:900 .85rem/1.2 "Playfair Display",serif;text-transform:uppercase;letter-spacing:.2em;transform:rotate(-3deg);opacity:.85}
-/* ---------- ARTICLE PAGE: same broadsheet ---------- */
-.article-grid{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:0 1.8rem;border-top:1px solid #1c1a17;margin-top:.8rem}
-.art{padding:.8rem 1.8rem 1rem 0;border-right:1px solid #1c1a17}
-.art h1{margin:0 0 .3rem;font:900 clamp(2.4rem,7vw,4.8rem)/.95 "Playfair Display",serif;text-transform:uppercase;letter-spacing:-.02em}
-.byline{margin:0 0 1.2rem;padding:.35rem 0;border-top:1px solid #1c1a17;border-bottom:3px double #1c1a17;font-size:.85rem;font-style:italic;text-transform:uppercase;letter-spacing:.06em}
-.art-fig{margin:0 0 1.2rem;border:1px solid #1c1a17;padding:.4rem}
+/* ---------- ARTICLE PAGE: quiet reading ---------- */
+.reader{max-width:40rem;margin:0 auto;padding:1rem 0 4rem}
+.mini-name{display:block;text-align:center;text-decoration:none;font:400 1.9rem/1 "UnifrakturMaguntia",serif;margin-bottom:3.5rem}
+.art h1{margin:0 0 .5rem;font:900 clamp(2.2rem,6vw,3.4rem)/1.05 "Playfair Display",serif}
+.art .deck{text-align:left;font:italic 400 1.35rem/1.35 "Old Standard TT",serif;margin:0 0 .8rem;max-width:none;color:#4a453d}
+.byline{margin:0 0 2.5rem;font-size:.85rem;font-style:italic;color:#7a7266}
+.art-fig{margin:0 0 2rem}
 .art-fig img{display:block;width:100%;filter:grayscale(1) contrast(1.1) sepia(.15)}
-.art-fig figcaption{font:700 .8rem/1.3 "Old Standard TT",serif;text-align:center;margin-top:.35rem}
-.art-body{font-size:1.15rem;line-height:1.65;text-align:justify;hyphens:auto;max-width:40rem}
-.art-body > p:first-of-type::first-letter{float:left;font:900 4.4rem/.8 "Playfair Display",serif;margin:.35rem .5rem 0 0}
-.art-body em:first-child{color:#5a5348}
-.art-body blockquote{margin:1.2rem 0;padding-left:1rem;border-left:3px double #1c1a17;font-style:italic}
-.art-body hr{border:0;border-top:1px solid #1c1a17;margin:2rem 30%}
-.art-body h2,.art-body h3{font:700 1.4rem/1.2 "Playfair Display",serif;margin:1.8rem 0 .5rem}
-.more{padding-top:.8rem;display:flex;flex-direction:column;gap:.2rem}
-.more .kicker{margin:0 0 .6rem;align-self:flex-start}
-.more .n{padding:.5rem 0 .8rem}
-.more .s0x h4{font:900 1.6rem/1.05 "Playfair Display",serif}
-.more .advert{margin-top:1.2rem}
-@media (max-width:640px){
-  .article-grid{grid-template-columns:1fr}
-  .art{border-right:0;padding-right:0}
-  .more{border-top:3px double #1c1a17;margin-top:1rem}
-}
-.art-body > p:first-of-type:has(> em:only-child){font-size:.9rem;color:#5a5348}
-.art-body > p:first-of-type:has(> em:only-child)::first-letter{float:none;font:inherit;margin:0}
-.art-body > p:first-of-type:has(> em:only-child) + p::first-letter{float:left;font:900 4.4rem/.8 "Playfair Display",serif;margin:.35rem .5rem 0 0}
+.art-fig figcaption{font-size:.85rem;font-style:italic;text-align:center;color:#7a7266;margin-top:.5rem}
+.art-body{font-size:1.25rem;line-height:1.75}
+.art-body p{margin:0 0 1.4rem}
+.art-body > p:first-of-type:has(> em:only-child){font-size:.95rem;color:#7a7266}
+.art-body blockquote{margin:1.6rem 0;padding-left:1.2rem;border-left:2px solid #1c1a17;font-style:italic}
+.art-body hr{border:0;text-align:center;margin:2.5rem 0}
+.art-body hr::after{content:"⁂";font-size:1.2rem}
+.art-body h2,.art-body h3{font:700 1.5rem/1.2 "Playfair Display",serif;margin:2.4rem 0 .8rem}
+.back{display:inline-block;margin-top:3rem;font-style:italic;text-decoration:none;color:#7a7266}
+.paper:has(.reader){background:#f2ede1}
+.art{--rise:10px;animation:rise 500ms var(--ease-out) both}
+@media (hover:hover) and (pointer:fine){.back:hover{color:#1c1a17}}
