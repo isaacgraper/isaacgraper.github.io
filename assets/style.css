@@ -142,7 +142,7 @@ body.paper{background:#d9d2c3;padding:2rem 1rem;font-family:"Old Standard TT",Ge
 .dots .wip{display:inline-block;margin-left:.4rem;padding:0 .35rem;background:#000;color:#fff;font-style:normal;font-size:1.1rem}
 .stamp{display:inline-block;margin:.2rem 0 .5rem;padding:.15rem .6rem;border:3px solid #8b1a1a;color:#8b1a1a;font:900 .85rem/1.2 "Playfair Display",serif;text-transform:uppercase;letter-spacing:.2em;transform:rotate(-3deg);opacity:.85}
 /* ---------- ARTICLE PAGE: quiet reading ---------- */
-.reader{max-width:40rem;margin:0 auto;padding:1rem 0 4rem}
+.reader{max-width:40rem;margin:0 auto;padding:2.5rem 0 3rem}
 .mini-name{display:block;text-align:center;text-decoration:none;font:400 1.9rem/1 "UnifrakturMaguntia",serif;margin-bottom:3.5rem}
 .art h1{margin:0 0 .5rem;font:900 clamp(2.2rem,6vw,3.4rem)/1.05 "Playfair Display",serif}
 .art .deck{text-align:left;font:italic 400 1.35rem/1.35 "Old Standard TT",serif;margin:0 0 .8rem;max-width:none;color:#4a453d}
@@ -158,6 +158,5 @@ body.paper{background:#d9d2c3;padding:2rem 1rem;font-family:"Old Standard TT",Ge
 .art-body hr::after{content:"⁂";font-size:1.2rem}
 .art-body h2,.art-body h3{font:700 1.5rem/1.2 "Playfair Display",serif;margin:2.4rem 0 .8rem}
 .back{display:inline-block;margin-top:3rem;font-style:italic;text-decoration:none;color:#7a7266}
-.paper:has(.reader){background:#f2ede1}
 .art{--rise:10px;animation:rise 500ms var(--ease-out) both}
 @media (hover:hover) and (pointer:fine){.back:hover{color:#1c1a17}}
