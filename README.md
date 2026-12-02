@@ -22,18 +22,14 @@ Second paragraph after a blank line.
 
 | Line | Required | What it does |
 | --- | --- | --- |
+| `published: false` | no | Hides the post (a draft). Delete the line to publish |
 | `title` | yes | Headline on the front page and the article page |
 | `subtitle` | no | Italic line under the title |
 | `unfinished: true` | no | Shows the red "Unfinished" stamp / "unfinished" label. Delete the line when it's done |
 | `image` + `caption` | no | A picture, e.g. `image: /assets/img/bird.jpg` and `caption: "Fig. 1"` |
 | `author` | no | Only for pieces not written by you (e.g. `author: Claude`) |
 
-Where the file lives decides what happens to it:
-
-| Folder | Name | Result |
-| --- | --- | --- |
-| `_posts/` | `YYYY-MM-DD-slug.md` | Published. The date in the name is the post date |
-| `_drafts/` | `slug.md` (no date) | Hidden. Not on the site |
+All posts, finished or not, live in `_posts/` named `YYYY-MM-DD-slug.md`. The date in the name is the post date. A post with `published: false` is a draft: it stays in the folder but is not on the site.
 
 The newest post becomes the big lead story on the front page; the second newest goes in the right column; the rest go into "Other News".
 
@@ -79,16 +75,14 @@ The date stays the same, so the post keeps its place. To bring it back to the to
 
 ## 3. Publish a draft
 
-Drafts are in `_drafts/`. They have no date in the name and don't appear on the site.
+Drafts are the posts in `_posts/` with `published: false` at the top.
 
-1. Open the draft and finish it.
-2. Move it to `_posts/` with today's date in front:
-   - **Browser:** open the draft, click the ✏️ pencil, click at the very start of the file name box and press Backspace until `_drafts/` disappears, then type `_posts/2026-12-03-` before the name (the `/` creates the folder step). Commit.
-   - **Computer:** `git mv _drafts/the-modern-man.md _posts/2026-12-03-the-modern-man.md`
-3. Add `unfinished: true` if it still isn't done.
-4. Commit and push.
+1. Open the draft and finish it (or not: keep `unfinished: true` if you want to publish it as a work in progress).
+2. Delete the line `published: false`.
+3. Optional: rename the file with today's date so it lands at the top of the front page.
+4. Commit. It's live in about a minute.
 
-To start a new draft instead of a post: `tools/new-post.sh "Some Title" --draft`
+To start a new draft: `tools/new-post.sh "Some Title" --draft`
 
 ---
 
@@ -125,10 +119,10 @@ Needs Ruby installed.
 
 ```bash
 gem install jekyll jekyll-feed jekyll-seo-tag jekyll-sitemap
-jekyll serve --drafts
+jekyll serve --unpublished
 ```
 
-Open http://localhost:4000. `--drafts` also shows the draft files.
+Open http://localhost:4000. `--unpublished` also shows the drafts.
 
 ---
 
@@ -144,12 +138,11 @@ Open http://localhost:4000. `--drafts` also shows the draft files.
 
 | Path | What |
 | --- | --- |
-| `_posts/` | Published articles |
-| `_drafts/` | Unpublished drafts |
+| `_posts/` | All articles, drafts included |
 | `about.md` | The About page |
 | `_config.yml` | Site title, intro line, tagline |
 | `index.html` | Front page layout |
 | `_layouts/post.html` | Article page layout |
 | `assets/style.css` | All styling |
 | `assets/img/` | Images |
-| `tools/new-post.sh` | Creates a new post or draft file |
+| `tools/new-post.sh` | Creates a new post (or draft with `--draft`) |
