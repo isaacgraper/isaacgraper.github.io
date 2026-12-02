@@ -94,7 +94,7 @@ To start a new draft instead of a post: `tools/new-post.sh "Some Title" --draft`
 
 ## 4. Add an image
 
-1. Put the file in `assets/img/`. In the browser: open `assets/`, **Add file → Upload files**, and drop the image. The first time, create the folder by uploading into `assets/` and then moving it, or from your computer just make the folder `assets/img/`.
+1. Open https://github.com/isaacgraper/isaacgraper.github.io/tree/main/assets/img, click **Add file → Upload files**, drop the image, commit.
 2. Add to the post's top section:
    ```yaml
    image: /assets/img/your-file.jpg
