@@ -1,26 +1,42 @@
 ---
 layout: default
 ---
-{% for p in site.posts %}{% if p.url == page.url %}{% assign issue = site.posts.size | minus: forloop.index0 %}{% endif %}{% endfor %}
-<article class="zine">
-  <header class="zine-top">
-    <a class="zine-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    <span class="issue">Issue.{{ issue }}</span>
-  </header>
-  <p class="zine-tag">{{ page.subtitle | default: site.tagline }}</p>
-  <div class="zine-body{% if page.image %} has-fig{% endif %}">
-    {% if page.image %}
-    <figure>
-      <span>[fig.{{ issue }}.1]</span>
-      <img src="{{ page.image | relative_url }}" alt="{{ page.caption }}">
-      <figcaption>{{ page.caption }}</figcaption>
-    </figure>
-    {% endif %}
-    <div class="zine-text">
+{% for p in site.posts %}{% if p.url == page.url %}{% assign idx = forloop.index0 %}{% endif %}{% endfor %}
+<div class="sheet">
+{% include masthead.html %}
+  <div class="article-grid">
+    <article class="art">
+      {% if page.unfinished %}<span class="stamp">Unfinished</span>{% endif %}
       <h1{% if page.slug %} style="view-transition-name: t-{{ page.slug }}"{% endif %}>{{ page.title }}</h1>
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>{% if page.unfinished %} <span class="wip">[unfinished]</span>{% endif %}
-      {{ content }}
-    </div>
+      {% if page.subtitle %}<p class="deck">{{ page.subtitle }}</p>{% endif %}
+      <p class="byline">By {{ page.author | default: site.author }} &nbsp;·&nbsp; <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time></p>
+      {% if page.image %}
+      <figure class="art-fig">
+        <img src="{{ page.image | relative_url }}" alt="{{ page.caption }}">
+        {% if page.caption %}<figcaption>{{ page.caption }}</figcaption>{% endif %}
+      </figure>
+      {% endif %}
+      <div class="art-body">
+        {{ content }}
+      </div>
+      <a class="cont" href="{{ '/' | relative_url }}">&larr; Back to the front page</a>
+    </article>
+    <aside class="more">
+      <h3 class="kicker">More in this issue</h3>
+      {% assign n = 0 %}
+      {% for post in site.posts %}{% if post.url != page.url and n < 6 %}{% assign n = n | plus: 1 %}
+      <article class="n{% if n == 1 %} s0x{% endif %}">
+        <h4 style="view-transition-name: t-{{ post.slug }}"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h4>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>{% if post.unfinished %} <span class="wip">· unfinished</span>{% endif %}
+        {% if n == 1 %}<p>{{ post.content | strip_html | truncatewords: 30 }}</p>{% endif %}
+      </article>
+      {% endif %}{% endfor %}
+      <a class="advert" href="{{ '/about/' | relative_url }}">
+        <small>Wanted</small>
+        <strong>Readers of Nonsense</strong>
+        <span>Fiction, philosophy &amp; literature. No experience required.</span>
+        <small>Inquire with the Editor</small>
+      </a>
+    </aside>
   </div>
-  <footer class="zine-foot"><a href="{{ '/' | relative_url }}">&larr; back to the front page</a></footer>
-</article>
+</div>

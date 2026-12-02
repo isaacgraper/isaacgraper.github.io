@@ -19,13 +19,3 @@ The circle does not prove anything. That is its whole proof. It goes around so t
 If there is something to be sought, it isn't at the end. Circles have no end. It is in the groove. It is in how deep I've gone by going nowhere.
 
 I know I've changed. The proof is that I'm still asking.
-
----
-
-*Original (Portuguese), before the continuation:*
-
-> **Incerteza e circularidade, o argumento circular**
->
-> E a ausencia de definicao, e o desejo de saber se ha algo a ser buscado
->
-> "Eu sei que mudei. Mas talvez eu esteja errado. Ou talvez errar seja o que mudou em mim."

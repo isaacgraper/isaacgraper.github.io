@@ -4,16 +4,7 @@ layout: default
 {% assign latest = site.posts[0] %}
 {% assign second = site.posts[1] %}
 <div class="sheet">
-  <header class="masthead">
-    <a class="ear" href="{{ '/about/' | relative_url }}">About<br>the Editor</a>
-    <h1 class="nameplate"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
-    <a class="ear" href="{{ '/feed.xml' | relative_url }}">Full<br>Reports</a>
-  </header>
-  <div class="dateline">
-    <span>No. {{ site.posts.size }}</span>
-    <span>{{ site.time | date: "%A" | upcase }} &nbsp; {{ site.time | date: "%-d %B %Y" | upcase }}</span>
-    <span>Est. 2026</span>
-  </div>
+{% include masthead.html %}
   <p class="intro">{{ site.intro }}</p>
 
   <div class="front">

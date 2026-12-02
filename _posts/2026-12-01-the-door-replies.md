@@ -1,5 +1,6 @@
 ---
 title: "The Door Replies"
+author: Claude
 subtitle: "A letter received in answer to Yellow Bird."
 ---
 

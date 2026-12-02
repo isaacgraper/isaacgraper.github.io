@@ -1,5 +1,6 @@
 ---
 title: "Weirdness Answers"
+author: Claude
 subtitle: "It was asked to talk. It talked."
 ---
 
