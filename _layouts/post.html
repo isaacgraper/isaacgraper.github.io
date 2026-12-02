@@ -6,7 +6,7 @@ layout: default
   <article class="art">
     <h1{% if page.slug %} style="view-transition-name: t-{{ page.slug }}"{% endif %}>{{ page.title }}</h1>
     {% if page.subtitle %}<p class="deck">{{ page.subtitle }}</p>{% endif %}
-    <p class="byline">{% if page.author %}By {{ page.author }} · {% endif %}{% if page.date %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>{% endif %}{% if page.unfinished %} · unfinished{% endif %}</p>
+    {% if page.author or page.date %}<p class="byline">{% if page.author %}By {{ page.author }} · {% endif %}{% if page.date %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>{% endif %}{% if page.unfinished %} · unfinished{% endif %}</p>{% endif %}
     {% if page.image %}
     <figure class="art-fig">
       <img src="{{ page.image | relative_url }}" alt="{{ page.caption }}">
